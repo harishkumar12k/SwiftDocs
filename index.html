@@ -1,312 +1,589 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Swift Programming Language | SwiftDocs</title>
-  <style>
-    :root {
-      --bg: #ffffff;
-      --sidebar-bg: #f5f5f7;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --border: #d2d2d7;
-      --accent: #0066cc;
-      --card-hover: #f5f5f7;
-      --badge-bg: #e8e8ed;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #161617;
-        --sidebar-bg: #1d1d1f;
-        --text: #f5f5f7;
-        --muted: #a1a1a6;
-        --border: #38383c;
-        --accent: #2997ff;
-        --card-hover: #252528;
-        --badge-bg: #2c2c2e;
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      display: flex;
-      min-height: 100vh;
-    }
-    /* Sidebar */
-    aside {
-      width: 300px;
-      background: var(--sidebar-bg);
-      border-right: 1px solid var(--border);
-      padding: 20px 16px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      flex-shrink: 0;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-    }
-    .nav-group { margin-bottom: 18px; }
-    .nav-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 6px;
-      padding-left: 8px;
-    }
-    .nav-list { list-style: none; }
-    .nav-list a {
-      display: block;
-      padding: 6px 8px;
-      border-radius: 6px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-    .nav-list a:hover { background: var(--badge-bg); }
-    /* Main Content */
-    main {
-      flex: 1;
-      max-width: 920px;
-      padding: 48px 56px;
-    }
-    .eyebrow {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-    .lead {
-      font-size: 1.2rem;
-      color: var(--muted);
-      margin-bottom: 36px;
-      max-width: 680px;
-    }
-    section { margin-bottom: 44px; }
-    h2 {
-      font-size: 1.5rem;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-    .topic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .topic-card {
-      display: block;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .topic-card:hover {
-      background: var(--card-hover);
-      border-color: var(--accent);
-    }
-    .topic-card h3 {
-      font-size: 1.02rem;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .topic-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    @media (max-width: 820px) {
-      body { flex-direction: column; }
-      aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
-      main { padding: 28px 20px; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftDocs — The Swift Programming Language Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle radial ambient glow */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(240, 81, 56, 0.10) 0%, rgba(255, 138, 0, 0.03) 45%, transparent 75%);
+        }
+        .dark .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(240, 81, 56, 0.16) 0%, rgba(255, 138, 0, 0.04) 45%, transparent 75%);
+        }
+        /* Smooth card elevation */
+        .chapter-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .chapter-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
-<body>
-  <aside>
-    <div class="brand">SwiftDocs <span style="font-size:0.75rem;background:var(--badge-bg);padding:2px 8px;border-radius:99px;">6.4</span></div>
-    <input class="search-box" type="search" id="filterInput" placeholder="Filter chapters..." aria-label="Filter chapters" />
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0D11] dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
 
-    <div class="nav-group">
-      <div class="nav-title">Welcome to Swift</div>
-      <ul class="nav-list">
-        <li><a href="#about-swift">About Swift</a></li>
-        <li><a href="#version-compatibility">Version Compatibility</a></li>
-        <li><a href="#swift-tour">A Swift Tour</a></li>
-      </ul>
-    </div>
+    <!-- Minimal Floating Top Bar (No Left/Right Navigation Sidebars) -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/75 dark:bg-[#0B0D11]/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F05138] to-[#FF8A00] flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21.985 16.584c-.019-.039-.04-.077-.061-.116-.447-.838-1.454-2.16-3.196-3.326.866-2.435.512-5.46-1.298-8.215 0 0 1.055 2.753.394 5.291-1.693-1.158-3.832-2.751-6.235-4.961-.35-.322-.689-.646-1.015-.972 1.198 1.695 2.665 3.311 4.132 4.661-1.787-1.031-4.513-2.927-7.145-5.647.274.514.623 1.077 1.036 1.669 1.663 2.381 3.927 4.656 6.086 6.322-2.466-.865-5.388-2.487-8.194-5.115.657 1.24 1.667 2.573 2.976 3.837 1.999 1.93 4.38 3.413 6.531 4.262-2.404.937-5.588.859-8.826-.733-1.26-.62-2.369-1.425-3.308-2.345.774 1.653 2.138 3.315 4.028 4.652 3.633 2.569 8.151 3.196 11.66 1.72 1.297-.546 2.371-1.309 3.218-2.201.997.454 2.094 1.199 2.742 2.275.158.263.368.187.386-.058.081-1.104-.353-2.507-.912-3.683z"/>
+                    </svg>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <span class="font-bold text-base sm:text-lg tracking-tight">SwiftDocs</span>
+                    <span class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded-md bg-orange-500/10 text-[#F05138] dark:text-orange-400 border border-orange-500/20">
+                        Swift 6.4
+                    </span>
+                </div>
+            </a>
 
-    <div class="nav-group">
-      <div class="nav-title">Language Guide</div>
-      <ul class="nav-list">
-        <li><a href="#the-basics">The Basics</a></li>
-        <li><a href="#basic-operators">Basic Operators</a></li>
-        <li><a href="#strings-and-characters">Strings and Characters</a></li>
-        <li><a href="#collection-types">Collection Types</a></li>
-        <li><a href="#control-flow">Control Flow</a></li>
-        <li><a href="#functions">Functions</a></li>
-        <li><a href="#closures">Closures</a></li>
-        <li><a href="#enumerations">Enumerations</a></li>
-        <li><a href="#structures-and-classes">Structures and Classes</a></li>
-        <li><a href="#concurrency">Concurrency</a></li>
-        <li><a href="#macros">Macros</a></li>
-        <li><a href="#protocols">Protocols</a></li>
-        <li><a href="#generics">Generics</a></li>
-        <li><a href="#memory-safety">Memory Safety</a></li>
-      </ul>
-    </div>
+            <!-- Right Utility Actions -->
+            <div class="flex items-center gap-2">
+                <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">
+                    <span>Apple Reference</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button id="themeToggle" aria-label="Toggle color theme" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-white dark:bg-slate-800/70 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
 
-    <div class="nav-group">
-      <div class="nav-title">Language Reference</div>
-      <ul class="nav-list">
-        <li><a href="#lexical-structure">Lexical Structure</a></li>
-        <li><a href="#types">Types</a></li>
-        <li><a href="#expressions">Expressions</a></li>
-        <li><a href="#statements">Statements</a></li>
-        <li><a href="#declarations">Declarations</a></li>
-        <li><a href="#summary-grammar">Summary of the Grammar</a></li>
-      </ul>
-    </div>
+    <!-- Centered Hero Header -->
+    <section class="hero-glow pt-12 pb-8 sm:pt-16 sm:pb-10 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-slate-800 shadow-sm mb-5">
+                <span class="w-2 h-2 rounded-full bg-[#F05138]"></span>
+                <span>The Swift Programming Language</span>
+            </div>
 
-    <div class="nav-group">
-      <div class="nav-title">Revision History</div>
-      <ul class="nav-list">
-        <li><a href="revision-history.html">Document Revision History</a></li>
-      </ul>
-    </div>
-  </aside>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                Language Guide
+            </h1>
 
-  <main>
-    <div class="eyebrow">Documentation</div>
-    <h1>The Swift Programming Language</h1>
-    <p class="lead">Write safe, fast, expressive code with a modern, general-purpose language.</p>
+            <p class="mt-3.5 max-w-2xl mx-auto text-sm sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                Write safe, fast, expressive code with a modern, general-purpose language. Select a chapter below to explore Swift's core concepts.
+            </p>
 
-    <section id="welcome">
-      <h2>Welcome to Swift</h2>
-      <div class="topic-grid">
-        <a class="topic-card" id="about-swift" href="#about-swift">
-          <h3>About Swift</h3>
-          <p>Understand the high-level goals of the language.</p>
-        </a>
-        <a class="topic-card" id="version-compatibility" href="#version-compatibility">
-          <h3>Version Compatibility</h3>
-          <p>Learn what functionality is available in older language modes.</p>
-        </a>
-        <a class="topic-card" id="swift-tour" href="#swift-tour">
-          <h3>A Swift Tour</h3>
-          <p>Explore the features and syntax of Swift.</p>
-        </a>
-      </div>
+            <!-- Search & View Controls -->
+            <div class="mt-8 max-w-2xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Search 29 chapters (e.g., Closures, Concurrency, Macros, Generics)..."
+                        class="w-full pl-10 pr-16 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F05138]/70 focus:border-[#F05138] transition-all"
+                    >
+                    <kbd id="shortcutHint" class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[11px] font-mono text-slate-400 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-700 absolute right-3 top-1/2 -translate-y-1/2">
+                        /
+                    </kbd>
+                    <button id="clearSearch" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Grid / List View Switcher -->
+                <div class="inline-flex rounded-xl p-1 bg-slate-200/70 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 self-center sm:self-auto" role="group" aria-label="Layout toggle">
+                    <button id="gridViewBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                        <span>Grid</span>
+                    </button>
+                    <button id="listViewBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                        <span>List</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="language-guide">
-      <h2>Language Guide</h2>
-      <div class="topic-grid">
-        <a class="topic-card" id="the-basics" href="#the-basics">
-          <h3>The Basics</h3>
-          <p>Work with common kinds of data and write basic syntax.</p>
-        </a>
-        <a class="topic-card" id="collection-types" href="#collection-types">
-          <h3>Collection Types</h3>
-          <p>Organize data using arrays, sets, and dictionaries.</p>
-        </a>
-        <a class="topic-card" id="control-flow" href="#control-flow">
-          <h3>Control Flow</h3>
-          <p>Structure code with branches, loops, and early exits.</p>
-        </a>
-        <a class="topic-card" id="functions" href="#functions">
-          <h3>Functions</h3>
-          <p>Define and call functions, label their arguments, and use return values.</p>
-        </a>
-        <a class="topic-card" id="structures-and-classes" href="#structures-and-classes">
-          <h3>Structures and Classes</h3>
-          <p>Model custom types that encapsulate data and behavior.</p>
-        </a>
-        <a class="topic-card" id="concurrency" href="#concurrency">
-          <h3>Concurrency</h3>
-          <p>Perform asynchronous operations safely with tasks and actors.</p>
-        </a>
-        <a class="topic-card" id="macros" href="#macros">
-          <h3>Macros</h3>
-          <p>Use macros to generate code at compile time.</p>
-        </a>
-        <a class="topic-card" id="generics" href="#generics">
-          <h3>Generics</h3>
-          <p>Write flexible, reusable code that works across multiple types.</p>
-        </a>
-        <a class="topic-card" id="memory-safety" href="#memory-safety">
-          <h3>Memory Safety</h3>
-          <p>Structure your code to avoid conflicts when accessing memory.</p>
-        </a>
-      </div>
-    </section>
+    <!-- Main Language Guide Chapters Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <!-- Chapter Count & Status Strip -->
+        <div class="flex items-center justify-between mb-6 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">Chapters</span>
+                <span id="chapterCounter" class="px-2 py-0.5 rounded-full font-mono bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">29</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Ready for chapter-by-chapter expansion</span>
+            </div>
+        </div>
 
-    <section id="language-reference">
-      <h2>Language Reference</h2>
-      <div class="topic-grid">
-        <a class="topic-card" id="lexical-structure" href="#lexical-structure">
-          <h3>Lexical Structure</h3>
-          <p>Use the lowest-level components of the syntax.</p>
-        </a>
-        <a class="topic-card" id="types" href="#types">
-          <h3>Types</h3>
-          <p>Use built-in named and compound types.</p>
-        </a>
-        <a class="topic-card" id="summary-grammar" href="#summary-grammar">
-          <h3>Summary of the Grammar</h3>
-          <p>Read the whole formal grammar.</p>
-        </a>
-      </div>
-    </section>
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h2 class="text-base font-semibold text-slate-900 dark:text-white">No chapters match your search</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try searching for another Swift Language Guide topic.</p>
+            <button id="resetBtn" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-[#F05138] text-white hover:bg-[#d9432b] transition-colors">
+                Show All 29 Chapters
+            </button>
+        </div>
 
-    <section id="revision-history">
-      <h2>Revision History</h2>
-      <div class="topic-grid">
-        <a class="topic-card" href="revision-history.html">
-          <h3>Document Revision History</h3>
-          <p>Review the recent changes across Swift releases from 1.0 to 6.4.</p>
-        </a>
-      </div>
-    </section>
-  </main>
+        <!-- Chapters Grid / List -->
+        <div id="chaptersContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </main>
 
-  <script>
-    const input = document.getElementById('filterInput');
-    input.addEventListener('input', () => {
-      const q = input.value.toLowerCase();
-      document.querySelectorAll('.nav-list li, .topic-card').forEach(el => {
-        el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
-      });
-    });
-  </script>
+    <!-- Toast Notification for Upcoming Chapters -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs sm:text-sm shadow-xl border border-slate-700/80">
+            <span class="w-2 h-2 rounded-full bg-[#F05138] shrink-0"></span>
+            <span id="toastMessage">Chapter page coming next!</span>
+        </div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>SwiftDocs • Based on <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/" target="_blank" rel="noopener noreferrer" class="text-[#F05138] hover:underline font-medium">The Swift Programming Language (6.4)</a></p>
+    </footer>
+
+    <script>
+        // Exact 29 Language Guide chapters from The Swift Programming Language (6.4)
+        // Set `ready: true` as you create each individual HTML file (e.g., the-basics.html)
+        const languageGuideChapters = [
+            {
+                number: "01",
+                title: "The Basics",
+                slug: "the-basics.html",
+                description: "Work with common kinds of data and write basic syntax.",
+                icon: "terminal",
+                ready: false
+            },
+            {
+                number: "02",
+                title: "Basic Operators",
+                slug: "basic-operators.html",
+                description: "Perform operations like assignment, arithmetic, and comparison.",
+                icon: "calculator",
+                ready: false
+            },
+            {
+                number: "03",
+                title: "Strings and Characters",
+                slug: "strings-and-characters.html",
+                description: "Store and manipulate text.",
+                icon: "type",
+                ready: false
+            },
+            {
+                number: "04",
+                title: "Collection Types",
+                slug: "collection-types.html",
+                description: "Organize data using arrays, sets, and dictionaries.",
+                icon: "layers",
+                ready: false
+            },
+            {
+                number: "05",
+                title: "Control Flow",
+                slug: "control-flow.html",
+                description: "Structure code with branches, loops, and early exits.",
+                icon: "git-branch",
+                ready: false
+            },
+            {
+                number: "06",
+                title: "Functions",
+                slug: "functions.html",
+                description: "Define and call functions, label their arguments, and use their return values.",
+                icon: "function-square",
+                ready: false
+            },
+            {
+                number: "07",
+                title: "Closures",
+                slug: "closures.html",
+                description: "Group code that executes together, without creating a named function.",
+                icon: "braces",
+                ready: false
+            },
+            {
+                number: "08",
+                title: "Enumerations",
+                slug: "enumerations.html",
+                description: "Model custom types that define a list of possible values.",
+                icon: "list-ordered",
+                ready: false
+            },
+            {
+                number: "09",
+                title: "Structures and Classes",
+                slug: "structures-and-classes.html",
+                description: "Model custom types that encapsulate data.",
+                icon: "box",
+                ready: false
+            },
+            {
+                number: "10",
+                title: "Properties",
+                slug: "properties.html",
+                description: "Access stored and computed values that are part of an instance or type.",
+                icon: "sliders-horizontal",
+                ready: false
+            },
+            {
+                number: "11",
+                title: "Methods",
+                slug: "methods.html",
+                description: "Define and call functions that are part of an instance or type.",
+                icon: "play-circle",
+                ready: false
+            },
+            {
+                number: "12",
+                title: "Subscripts",
+                slug: "subscripts.html",
+                description: "Access the elements of a collection.",
+                icon: "brackets",
+                ready: false
+            },
+            {
+                number: "13",
+                title: "Inheritance",
+                slug: "inheritance.html",
+                description: "Subclass to add or override functionality.",
+                icon: "git-fork",
+                ready: false
+            },
+            {
+                number: "14",
+                title: "Initialization",
+                slug: "initialization.html",
+                description: "Set the initial values for a type's stored properties and perform one-time setup.",
+                icon: "sparkles",
+                ready: false
+            },
+            {
+                number: "15",
+                title: "Deinitialization",
+                slug: "deinitialization.html",
+                description: "Release resources that require custom cleanup.",
+                icon: "trash-2",
+                ready: false
+            },
+            {
+                number: "16",
+                title: "Optional Chaining",
+                slug: "optional-chaining.html",
+                description: "Access members of an optional value without unwrapping.",
+                icon: "link-2",
+                ready: false
+            },
+            {
+                number: "17",
+                title: "Error Handling",
+                slug: "error-handling.html",
+                description: "Respond to and recover from errors.",
+                icon: "alert-triangle",
+                ready: false
+            },
+            {
+                number: "18",
+                title: "Concurrency",
+                slug: "concurrency.html",
+                description: "Perform asynchronous operations.",
+                icon: "cpu",
+                ready: false
+            },
+            {
+                number: "19",
+                title: "Macros",
+                slug: "macros.html",
+                description: "Use macros to generate code at compile time.",
+                icon: "wand-2",
+                ready: false
+            },
+            {
+                number: "20",
+                title: "Type Casting",
+                slug: "type-casting.html",
+                description: "Determine a value's runtime type and give it more specific type information.",
+                icon: "shapes",
+                ready: false
+            },
+            {
+                number: "21",
+                title: "Nested Types",
+                slug: "nested-types.html",
+                description: "Define types inside the scope of another type.",
+                icon: "folder-tree",
+                ready: false
+            },
+            {
+                number: "22",
+                title: "Extensions",
+                slug: "extensions.html",
+                description: "Add functionality to an existing type.",
+                icon: "puzzle",
+                ready: false
+            },
+            {
+                number: "23",
+                title: "Protocols",
+                slug: "protocols.html",
+                description: "Define requirements that conforming types must implement.",
+                icon: "file-check-2",
+                ready: false
+            },
+            {
+                number: "24",
+                title: "Generics",
+                slug: "generics.html",
+                description: "Write code that works for multiple types and specify requirements for those types.",
+                icon: "infinity",
+                ready: false
+            },
+            {
+                number: "25",
+                title: "Opaque and Boxed Protocol Types",
+                slug: "opaque-and-boxed-protocol-types.html",
+                description: "Hide implementation details about a value's type.",
+                icon: "eye-off",
+                ready: false
+            },
+            {
+                number: "26",
+                title: "Automatic Reference Counting",
+                slug: "automatic-reference-counting.html",
+                description: "Model the lifetime of objects and their relationships.",
+                icon: "refresh-cw",
+                ready: false
+            },
+            {
+                number: "27",
+                title: "Memory Safety",
+                slug: "memory-safety.html",
+                description: "Structure your code to avoid conflicts when accessing memory.",
+                icon: "shield-check",
+                ready: false
+            },
+            {
+                number: "28",
+                title: "Access Control",
+                slug: "access-control.html",
+                description: "Manage the visibility of code by declaration, file, and module.",
+                icon: "lock",
+                ready: false
+            },
+            {
+                number: "29",
+                title: "Advanced Operators",
+                slug: "advanced-operators.html",
+                description: "Define custom operators, perform bitwise operations, and use builder syntax.",
+                icon: "binary",
+                ready: false
+            }
+        ];
+
+        // DOM References
+        const chaptersContainer = document.getElementById('chaptersContainer');
+        const chapterCounter = document.getElementById('chapterCounter');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        const shortcutHint = document.getElementById('shortcutHint');
+        const emptyState = document.getElementById('emptyState');
+        const resetBtn = document.getElementById('resetBtn');
+        const gridViewBtn = document.getElementById('gridViewBtn');
+        const listViewBtn = document.getElementById('listViewBtn');
+        const themeToggle = document.getElementById('themeToggle');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        let currentView = 'grid'; // 'grid' | 'list'
+        let toastTimer = null;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function renderChapters() {
+            const query = searchInput.value.trim().toLowerCase();
+            const filtered = languageGuideChapters.filter(ch =>
+                ch.title.toLowerCase().includes(query) ||
+                ch.description.toLowerCase().includes(query) ||
+                ch.number.includes(query)
+            );
+
+            chapterCounter.textContent = filtered.length;
+            chaptersContainer.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                chaptersContainer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            chaptersContainer.classList.remove('hidden');
+
+            // Update container layout classes
+            if (currentView === 'grid') {
+                chaptersContainer.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
+            } else {
+                chaptersContainer.className = 'flex flex-col gap-3';
+            }
+
+            filtered.forEach(chapter => {
+                const card = document.createElement('a');
+                card.href = chapter.ready ? chapter.slug : `#${chapter.slug.replace('.html', '')}`;
+
+                if (currentView === 'grid') {
+                    card.className = 'chapter-card group relative flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-[#12151C] border border-slate-200/90 dark:border-slate-800/90 hover:border-[#F05138]/60 dark:hover:border-[#F05138]/60 shadow-sm hover:shadow-md';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/90 group-hover:bg-orange-500/10 text-slate-600 dark:text-slate-300 group-hover:text-[#F05138] flex items-center justify-center transition-colors">
+                                    <i data-lucide="${chapter.icon}" class="w-4 h-4"></i>
+                                </div>
+                                <span class="font-mono text-xs font-semibold text-slate-400 dark:text-slate-500 group-hover:text-[#F05138] transition-colors">
+                                    ${chapter.number}
+                                </span>
+                            </div>
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#F05138] transition-colors leading-snug">
+                                ${chapter.title}
+                            </h2>
+                            <p class="mt-2 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                                ${chapter.description}
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/70 flex items-center justify-between text-[11px]">
+                            <span class="font-mono text-slate-400 dark:text-slate-500">${chapter.slug}</span>
+                            <span class="inline-flex items-center gap-1 font-medium ${chapter.ready ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-[#F05138]'} transition-colors">
+                                <span>${chapter.ready ? 'Read' : 'Planned'}</span>
+                                <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    card.className = 'chapter-card group flex items-center justify-between gap-4 p-4 sm:px-5 rounded-2xl bg-white dark:bg-[#12151C] border border-slate-200/90 dark:border-slate-800/90 hover:border-[#F05138]/60 dark:hover:border-[#F05138]/60 shadow-sm';
+                    card.innerHTML = `
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="font-mono text-xs font-bold text-slate-400 dark:text-slate-500 w-6 shrink-0">${chapter.number}</span>
+                            <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800/90 group-hover:bg-orange-500/10 text-slate-600 dark:text-slate-300 group-hover:text-[#F05138] flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="${chapter.icon}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-[#F05138] transition-colors truncate">
+                                    ${chapter.title}
+                                </h2>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 truncate mt-0.5">
+                                    ${chapter.description}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <span class="hidden md:inline font-mono text-[11px] text-slate-400 dark:text-slate-500">${chapter.slug}</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F05138] group-hover:translate-x-0.5 transition-all"></i>
+                        </div>
+                    `;
+                }
+
+                // Intercept click if the individual chapter HTML file hasn't been added yet
+                card.addEventListener('click', (e) => {
+                    if (!chapter.ready) {
+                        e.preventDefault();
+                        showToast(`"${chapter.title}" (${chapter.slug}) will be added next!`);
+                    }
+                });
+
+                chaptersContainer.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Search Handlers
+        searchInput.addEventListener('input', () => {
+            const hasValue = searchInput.value.length > 0;
+            clearSearch.classList.toggle('hidden', !hasValue);
+            shortcutHint.classList.toggle('hidden', hasValue);
+            renderChapters();
+        });
+
+        clearSearch.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearch.classList.add('hidden');
+            shortcutHint.classList.remove('hidden');
+            renderChapters();
+            searchInput.focus();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearch.classList.add('hidden');
+            shortcutHint.classList.remove('hidden');
+            renderChapters();
+        });
+
+        // Keyboard shortcut '/' to focus search
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement !== searchInput) {
+                e.preventDefault();
+                searchInput.focus();
+            }
+        });
+
+        // Layout Switcher Handlers
+        gridViewBtn.addEventListener('click', () => {
+            currentView = 'grid';
+            gridViewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all';
+            listViewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+            renderChapters();
+        });
+
+        listViewBtn.addEventListener('click', () => {
+            currentView = 'list';
+            listViewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition-all';
+            gridViewBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+            renderChapters();
+        });
+
+        // System-aware Dark Mode Toggle
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Initial Render
+        renderChapters();
+    </script>
 </body>
 </html>
