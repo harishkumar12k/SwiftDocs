@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01. The Basics — SwiftDocs</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(240, 81, 56, 0.10) 0%, rgba(255, 138, 0, 0.03) 45%, transparent 75%);
+        }
+        .dark .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(240, 81, 56, 0.16) 0%, rgba(255, 138, 0, 0.04) 45%, transparent 75%);
+        }
+        /* Custom subtle scrollbars for horizontal code blocks */
+        pre::-webkit-scrollbar {
+            height: 6px;
+        }
+        pre::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        pre::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        /* Lightweight Swift syntax colors */
+        .sw-kw { color: #f43f5e; font-weight: 600; } /* keywords */
+        .dark .sw-kw { color: #fb7185; }
+        .sw-type { color: #0284c7; font-weight: 500; } /* types */
+        .dark .sw-type { color: #38bdf8; }
+        .sw-str { color: #d97706; } /* strings */
+        .dark .sw-str { color: #fbbf24; }
+        .sw-num { color: #7c3aed; } /* numbers */
+        .dark .sw-num { color: #a78bfa; }
+        .sw-com { color: #64748b; font-style: italic; } /* comments */
+        .dark .sw-com { color: #94a3b8; }
+        .sw-fn { color: #059669; } /* functions */
+        .dark .sw-fn { color: #34d399; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0D11] dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Minimal Floating Top Bar (Matches index.html) -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/75 dark:bg-[#0B0D11]/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Back & Brand -->
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/80 dark:text-slate-300 dark:hover:text-white dark:bg-slate-800/80 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>All Chapters</span>
+                </a>
+                <span class="text-slate-300 dark:text-slate-700">/</span>
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold text-[#F05138]">01</span>
+                    <span class="font-bold text-sm sm:text-base tracking-tight">The Basics</span>
+                </div>
+            </div>
+
+            <!-- Right Utility Actions -->
+            <div class="flex items-center gap-2">
+                <a href="https://docs.swift.org/latest/documentation/the-swift-programming-language/thebasics/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">
+                    <span>Apple Docs</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button id="themeToggle" aria-label="Toggle color theme" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/80 dark:text-slate-400 dark:hover:text-white dark:bg-slate-800/70 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chapter Hero -->
+    <section class="hero-glow pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+                <span class="px-2.5 py-0.5 text-xs font-mono font-semibold rounded-md bg-orange-500/10 text-[#F05138] dark:text-orange-400 border border-orange-500/20">
+                    Chapter 01
+                </span>
+                <span class="px-2.5 py-0.5 text-xs font-medium rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                    Example-First Guide
+                </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                The Basics
+            </h1>
+            <p class="mt-3 max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                Essential Swift building blocks demonstrated through concise, runnable examples—covering constants, types, optionals, error handling, and assertions.
+            </p>
+
+            <!-- Topic Quick Filter / Jump Pills -->
+            <div class="mt-6">
+                <div class="relative max-w-md mb-4">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        id="topicFilter"
+                        type="text"
+                        placeholder="Filter topics (e.g., Optionals, Tuples, Guard, Preconditions)..."
+                        class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F05138]/70"
+                    >
+                </div>
+                <div id="pillBar" class="flex flex-wrap gap-1.5"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics & Examples List -->
+    <main id="topicsContainer" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8"></main>
+
+    <!-- Chapter Navigation Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="index.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-[#F05138]/60 text-slate-700 dark:text-slate-200 transition-colors">
+                <i data-lucide="grid" class="w-4 h-4 text-[#F05138]"></i>
+                <span>Back to Language Guide</span>
+            </a>
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+                Next Chapter: <span class="font-semibold text-slate-700 dark:text-slate-300">02. Basic Operators</span> (Coming Soon)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast for Copy Confirmation -->
+    <div id="copyToast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium shadow-xl border border-slate-700">
+            <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+            <span>Swift snippet copied to clipboard</span>
+        </div>
+    </div>
+
+    <script>
+        // Complete topic & subtopic coverage of Apple's "The Basics" chapter with original, example-heavy snippets
+        const basicsTopics = [
+            {
+                id: "constants-and-variables",
+                title: "Constants and Variables",
+                summary: "Use let for immutable values and var for mutable state, with type annotations and deferred constant assignment.",
+                subtopics: [
+                    {
+                        name: "Declaring Constants & Variables + Type Annotations",
+                        note: "Prefer let by default; only use var when a value genuinely changes.",
+                        code: `// Immutable constant vs mutable variable
+let appLaunchLimit = 5
+var activeSessions = 1
+activeSessions += 1
+
+// Multiple declarations & explicit type annotations
+var x = 0.0, y = 0.0, z = 0.0
+var serverHost: String
+let apiVersion: Int
+apiVersion = 2 // Allowed once before reading
+serverHost = "api.swiftdocs.dev"
+
+print("Connected to \\(serverHost) v\\(apiVersion) (\\(activeSessions)/\\(appLaunchLimit))")`
+                    },
+                    {
+                        name: "Naming Rules & Printing Values",
+                        note: "Identifiers support Unicode characters, emojis, and backtick-escaped keywords.",
+                        code: `let π = 3.14159
+let ☕️ = "Espresso"
+let \`class\` = "Reserved word escaped with backticks"
+
+// Custom separator and terminator in print(_:separator:terminator:)
+print("Swift", "6.4", ☕️, separator: " • ", terminator: "\\n---\\n")`
+                    }
+                ]
+            },
+            {
+                id: "comments-and-semicolons",
+                title: "Comments & Semicolons",
+                summary: "Document intent with single-line, nested multi-line comments, and optional semicolons.",
+                subtopics: [
+                    {
+                        name: "Nested Block Comments & Semicolons",
+                        note: "Unlike C, Swift lets you nest /* ... */ block comments safely.",
+                        code: `// Single-line comment
+
+/* Outer comment block
+   /* Inner nested comment block — valid in Swift! */
+   Still inside outer block
+*/
+
+// Semicolons are optional, except when writing multiple statements on one line
+let status = "OK"; print(status)`
+                    }
+                ]
+            },
+            {
+                id: "integers-and-floating-point",
+                title: "Integers & Floating-Point Numbers",
+                summary: "Whole numbers (Int, UInt8...UInt64) and decimal numbers (Double, Float) with safe bounds.",
+                subtopics: [
+                    {
+                        name: "Integer Bounds & Platform Sizing",
+                        note: "Use Int by default; it matches 64-bit on modern platforms.",
+                        code: `let minByte = UInt8.min   // 0
+let maxByte = UInt8.max   // 255
+let maxSigned = Int32.max // 2_147_483_647
+
+// Default Int is preferred even for non-negative counts
+let itemCount: Int = 42
+print("UInt8 range: \\(minByte)...\\(maxByte), count: \\(itemCount)")`
+                    },
+                    {
+                        name: "Double vs. Float Precision",
+                        note: "Double offers 64-bit precision (at least 15 decimal digits) and is inferred for decimal literals.",
+                        code: `let latitude: Double = 12.9254533   // 64-bit precision (default)
+let sensorRatio: Float = 0.875      // 32-bit precision
+let inferredDouble = 3.1415926535   // Inferred as Double`
+                    }
+                ]
+            },
+            {
+                id: "type-safety-and-literals",
+                title: "Type Safety, Type Inference & Numeric Literals",
+                summary: "Compile-time type verification, base prefixes, underscores for readability, and explicit conversions.",
+                subtopics: [
+                    {
+                        name: "Numeric Literals (Binary, Octal, Hex & Exponents)",
+                        note: "Use underscores (_) to group digits without changing the numeric value.",
+                        code: `let decimalScore = 1_000_000
+let binaryMask   = 0b1101_0010     // 210 in binary
+let octalPerm    = 0o755           // 493 in octal
+let hexColor     = 0xFF_6B_35      // 16739125 in hex
+
+let scientific   = 2.5e4           // 2.5 × 10⁴ = 25000.0
+let hexFraction  = 0xFp-2          // 15 × 2⁻² = 3.75`
+                    },
+                    {
+                        name: "Explicit Numeric Type Conversion",
+                        note: "Swift never silently converts between Int and Double or differently sized integers.",
+                        code: `let smallOffset: UInt8 = 12
+let basePort: UInt16 = 8000
+let activePort = basePort + UInt16(smallOffset) // Explicit initializer
+
+let wholeUnits = 7
+let fractionalUnit = 0.45
+let totalWeight = Double(wholeUnits) + fractionalUnit
+let truncatedUnits = Int(totalWeight) // 7 (truncates toward zero)`
+                    }
+                ]
+            },
+            {
+                id: "type-aliases-and-booleans",
+                title: "Type Aliases & Booleans",
+                summary: "Create semantic names for existing types and express strict logical conditions with Bool.",
+                subtopics: [
+                    {
+                        name: "Type Aliases & Strict Boolean Checks",
+                        note: "Non-Boolean values like 1 or 0 cannot be used directly in an if condition.",
+                        code: `typealias Milliseconds = UInt32
+typealias Coordinate = (x: Double, y: Double)
+
+let timeout: Milliseconds = 2500
+let origin: Coordinate = (0.0, 0.0)
+
+let isAuthenticated = true
+let retryCount = 0
+
+// Must compare explicitly to produce a Bool
+if isAuthenticated && retryCount == 0 {
+    print("Request sent to \\(origin) with timeout \\(timeout)ms")
+}`
+                    }
+                ]
+            },
+            {
+                id: "tuples",
+                title: "Tuples",
+                summary: "Group multiple values of different types into a single lightweight compound value.",
+                subtopics: [
+                    {
+                        name: "Creating, Decomposing & Naming Tuple Elements",
+                        note: "Ideal for returning multiple related values from a function.",
+                        code: `// Tuple with named elements
+let uploadResult = (code: 201, fileName: "avatar.png", bytes: 48_210)
+print("Uploaded \\(uploadResult.fileName) -> HTTP \\(uploadResult.code)")
+
+// Decomposing into individual constants (use _ to ignore unused parts)
+let (statusCode, savedName, _) = uploadResult
+print("Status: \\(statusCode), File: \\(savedName)")
+
+// Accessing by zero-based index
+let pair = ("Swift", 6.4)
+print("\\(pair.0) version \\(pair.1)")`
+                    }
+                ]
+            },
+            {
+                id: "optionals",
+                title: "Optionals",
+                summary: "Safely model the presence or absence (nil) of a value without null-pointer crashes.",
+                subtopics: [
+                    {
+                        name: "Declaring Optionals & nil",
+                        note: "Wrap any type with ? to indicate it may hold a value or nil.",
+                        code: `let rawInput = "404"
+let parsedCode: Int? = Int(rawInput) // Optional(404)
+let invalidCode: Int? = Int("abc")   // nil
+
+var cachedToken: String? = "tok_live_98a"
+cachedToken = nil // Reset to no value`
+                    },
+                    {
+                        name: "Optional Binding (if let & guard let) + Shorthand Syntax",
+                        note: "Safely unwrap optionals into scoped non-optional constants.",
+                        code: `func processPort(_ portText: String?) {
+    // Shorthand optional binding (Swift 5.7+)
+    guard let portText, let port = Int(portText), (1...65535).contains(port) else {
+        print("Invalid or missing port")
+        return
+    }
+    print("Listening on valid port \\(port)")
+}
+
+processPort("8080") // Listening on valid port 8080
+processPort(nil)    // Invalid or missing port`
+                    },
+                    {
+                        name: "Nil-Coalescing Operator (??) & Force Unwrapping (!)",
+                        note: "Provide fallback defaults with ??; only use ! when existence is guaranteed.",
+                        code: `let userNickname: String? = nil
+let displayName = userNickname ?? "Anonymous Developer"
+
+let guaranteedNumber = Int("100")! // Safe only because "100" is known valid
+print("\\(displayName) scored \\(guaranteedNumber)")`
+                    },
+                    {
+                        name: "Implicitly Unwrapped Optionals (Type!)",
+                        note: "Useful when a value starts as nil during setup but is always populated afterward.",
+                        code: `let assumedGreeting: String! = "Welcome to Swift 6.4"
+let message: String = assumedGreeting // Unwrapped automatically
+print(message)`
+                    }
+                ]
+            },
+            {
+                id: "error-handling",
+                title: "Error Handling",
+                summary: "Propagate, catch, and recover from recoverable runtime failures using throws and do-catch.",
+                subtopics: [
+                    {
+                        name: "Throwing & Catching Errors with do-try-catch",
+                        note: "Functions marked with throws force callers to handle potential errors explicitly.",
+                        code: `enum NetworkError: Error {
+    case offline
+    case unauthorized
+    case badStatus(Int)
+}
+
+func fetchProfile(isOnline: Bool, token: String?) throws -> String {
+    guard isOnline else { throw NetworkError.offline }
+    guard token != nil else { throw NetworkError.unauthorized }
+    return "ProfileLoaded"
+}
+
+do {
+    let result = try fetchProfile(isOnline: true, token: nil)
+    print(result)
+} catch NetworkError.offline {
+    print("Check your internet connection.")
+} catch NetworkError.unauthorized {
+    print("Please sign in again.")
+} catch {
+    print("Unexpected error: \\(error)")
+}`
+                    }
+                ]
+            },
+            {
+                id: "assertions-and-preconditions",
+                title: "Assertions and Preconditions",
+                summary: "Enforce runtime invariants during debugging (assert) and in production builds (precondition).",
+                subtopics: [
+                    {
+                        name: "Debug Assertions vs. Production Preconditions",
+                        note: "assert runs in debug builds; precondition is checked in both debug and release builds.",
+                        code: `func withdraw(amount: Int, balance: Int) -> Int {
+    // Checked only during development (-Onone)
+    assert(balance >= 0, "Internal invariant: balance should never be negative")
+
+    // Checked in both debug and production builds
+    precondition(amount > 0, "Withdrawal amount must be greater than zero")
+
+    guard amount <= balance else {
+        assertionFailure("Attempted overdraft in debug build")
+        return balance
+    }
+    return balance - amount
+}
+
+let remaining = withdraw(amount: 30, balance: 100) // 70`
+                    }
+                ]
+            }
+        ];
+
+        // Lightweight Swift Syntax Highlighter
+        function highlightSwift(rawCode) {
+            let escaped = rawCode
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            const tokens = [];
+            const store = (html) => {
+                const key = `___TOKEN_${tokens.length}___`;
+                tokens.push(html);
+                return key;
+            };
+
+            // 1. Protect block comments, line comments, and strings
+            escaped = escaped.replace(/\/\*[\s\S]*?\*\//g, m => store(`<span class="sw-com">${m}</span>`));
+            escaped = escaped.replace(/\/\/.*/g, m => store(`<span class="sw-com">${m}</span>`));
+            escaped = escaped.replace(/"(?:\\.|[^"\\])*"/g, m => store(`<span class="sw-str">${m}</span>`));
+
+            // 2. Highlight keywords
+            const keywords = /\b(let|var|func|return|if|else|guard|do|try|catch|throw|throws|enum|case|true|false|nil|typealias|import|struct|class)\b/g;
+            escaped = escaped.replace(keywords, '<span class="sw-kw">$1</span>');
+
+            // 3. Highlight built-in types & assertions
+            const types = /\b(Int|Int8|Int16|Int32|Int64|UInt|UInt8|UInt16|UInt32|UInt64|Double|Float|Bool|String|Error|Milliseconds|Coordinate|NetworkError)\b/g;
+            escaped = escaped.replace(types, '<span class="sw-type">$1</span>');
+
+            // 4. Highlight common functions
+            const funcs = /\b(print|assert|assertionFailure|precondition|preconditionFailure|fatalError)\b/g;
+            escaped = escaped.replace(funcs, '<span class="sw-fn">$1</span>');
+
+            // 5. Highlight numbers (decimal, binary, octal, hex)
+            const nums = /\b(0b[01_]+|0o[0-7_]+|0x[0-9a-fA-FpP._-]+|\d[\d_]*\.?[\d_eE+-]*)\b/g;
+            escaped = escaped.replace(nums, '<span class="sw-num">$1</span>');
+
+            // 6. Restore protected tokens
+            tokens.forEach((html, idx) => {
+                escaped = escaped.replace(`___TOKEN_${idx}___`, html);
+            });
+
+            return escaped;
+        }
+
+        const pillBar = document.getElementById('pillBar');
+        const topicsContainer = document.getElementById('topicsContainer');
+        const topicFilter = document.getElementById('topicFilter');
+        const themeToggle = document.getElementById('themeToggle');
+        const copyToast = document.getElementById('copyToast');
+        let copyTimer = null;
+
+        function triggerCopyToast() {
+            copyToast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                copyToast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            triggerCopyToast();
+        }
+
+        function renderPage(filterText = '') {
+            const q = filterText.trim().toLowerCase();
+            pillBar.innerHTML = '';
+            topicsContainer.innerHTML = '';
+
+            basicsTopics.forEach((topic, index) => {
+                // Quick Jump Pill
+                const pill = document.createElement('a');
+                pill.href = `#${topic.id}`;
+                pill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#F05138] hover:text-[#F05138] transition-colors';
+                pill.textContent = `${index + 1}. ${topic.title}`;
+                pillBar.appendChild(pill);
+
+                // Filter subtopics if search query exists
+                const matchingSubtopics = topic.subtopics.filter(sub =>
+                    q === '' ||
+                    topic.title.toLowerCase().includes(q) ||
+                    topic.summary.toLowerCase().includes(q) ||
+                    sub.name.toLowerCase().includes(q) ||
+                    sub.note.toLowerCase().includes(q) ||
+                    sub.code.toLowerCase().includes(q)
+                );
+
+                if (matchingSubtopics.length === 0) return;
+
+                const section = document.createElement('section');
+                section.id = topic.id;
+                section.className = 'scroll-mt-24 rounded-2xl bg-white dark:bg-[#12151C] border border-slate-200/90 dark:border-slate-800/90 p-5 sm:p-7 shadow-sm';
+
+                const subtopicsHtml = matchingSubtopics.map((sub, subIdx) => {
+                    const snippetId = `code-${index}-${subIdx}`;
+                    return `
+                        <div class="${subIdx > 0 ? 'mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80' : 'mt-5'}">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100">
+                                        ${sub.name}
+                                    </h3>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                        ${sub.note}
+                                    </p>
+                                </div>
+                                <button
+                                    data-snippet="${snippetId}"
+                                    class="copy-btn self-start sm:self-center inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-orange-500/10 text-slate-600 hover:text-[#F05138] dark:bg-slate-800 dark:hover:bg-orange-500/15 dark:text-slate-300 dark:hover:text-orange-400 transition-colors shrink-0"
+                                >
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                            <div class="relative rounded-xl bg-slate-950 dark:bg-[#090B0E] border border-slate-800 overflow-hidden">
+                                <div class="flex items-center justify-between px-3.5 py-1.5 bg-slate-900/90 border-b border-slate-800/90 text-[10px] font-mono text-slate-400">
+                                    <span>Swift 6.4</span>
+                                    <span>Playground Ready</span>
+                                </div>
+                                <pre class="p-4 text-xs sm:text-[13px] font-mono leading-relaxed text-slate-100 overflow-x-auto"><code id="${snippetId}">${highlightSwift(sub.code)}</code></pre>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                section.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <span class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-orange-500/10 text-[#F05138] dark:text-orange-400 border border-orange-500/20 shrink-0 mt-0.5">
+                            01.${index + 1}
+                        </span>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                                ${topic.title}
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                ${topic.summary}
+                            </p>
+                        </div>
+                    </div>
+                    ${subtopicsHtml}
+                `;
+
+                topicsContainer.appendChild(section);
+            });
+
+            // Attach copy listeners
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const codeEl = document.getElementById(btn.dataset.snippet);
+                    if (codeEl) copyText(codeEl.textContent);
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        topicFilter.addEventListener('input', (e) => {
+            renderPage(e.target.value);
+        });
+
+        // System-aware Dark Mode Toggle (Matches index.html)
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        renderPage();
+    </script>
+</body>
+</html>
